@@ -1,28 +1,29 @@
 import time as tm
 import numpy as np
 
-matriz_adyacencia = np.array([
-    [0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0, 140, 118,   0,   0,  75], # Arad
-    [0,   0,   0,   0,   0, 211,  90,   0,   0,   0,   0,   0,   0, 101,   0,   0,   0,  85,   0,   0], # Bucarest
-    [0,   0,   0, 120,   0,   0,   0,   0,   0,   0,   0,   0,   0, 138, 146,   0,   0,   0,   0,   0], # Craiova
-    [0,   0, 120,   0,   0,   0,   0,   0,   0,   0,  75,   0,   0,   0,   0,   0,   0,   0,   0,   0], # Drobeta
-    [0,   0,   0,   0,   0,   0,   0,  86,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0], # Eforie
-    [0, 211,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,  99,   0,   0,   0,   0], # Fagaras
-    [0,  90,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0], # Giurgiu
-    [0,   0,   0,   0,  86,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,  98,   0,   0], # Hirsova
-    [0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,  87,   0,   0,   0,   0,   0,   0,  92,   0], # Iasi
-    [0,   0,   0,   0,   0,   0,   0,   0,   0,   0,  70,   0,   0,   0,   0,   0, 111,   0,   0,   0], # Lugoj
-    [0,   0,   0,  75,   0,   0,   0,   0,   0,  70,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0], # Mehadia
-    [0,   0,   0,   0,   0,   0,   0,   0,  87,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0], # Neamt
-    [0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0, 151,   0,   0,   0,  71], # Oradea
-    [0, 101, 138,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,  97,   0,   0,   0,   0,   0], # Pitesti
-    [0,   0, 146,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,  97,   0,  80,   0,   0,   0,   0], # R. Vilcea
-    [140, 0,   0,   0,   0,  99,   0,   0,   0,   0,   0,   0, 151,   0,  80,   0,   0,   0,   0,   0], # Sibiu
-    [118, 0,   0,   0,   0,   0,   0,   0,   0, 111,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0], # Timisoara
-    [0,  85,   0,   0,   0,   0,   0,  98,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0, 142,   0], # Urziceni
-    [0,   0,   0,   0,   0,   0,   0,   0,  92,   0,   0,   0,   0,   0,   0,   0,   0, 142,   0,   0], # Vaslui
-    [75,  0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,  71,   0,   0,   0,   0,   0,   0,   0]  # Zerind
-])
+#Usamos un diccionario para representar el grafo bi-direccional
+matriz_adyacencia = = {
+    "Arad": {"Sibiu": 140, "Timisoara": 118, "Zerind": 75},
+    "Bucharest": {"Fagaras": 211, "Giurgiu": 90, "Pitesti": 101, "Urziceni": 85},
+    "Craiova": {"Drobeta": 120, "Pitesti": 138, "Rimnicu Vilcea": 146},
+    "Drobeta": {"Craiova": 120, "Mehadia": 75},
+    "Eforie": {"Hirsova": 86},
+    "Fagaras": {"Bucharest": 211, "Sibiu": 99},
+    "Giurgiu": {"Bucharest": 90},
+    "Hirsova": {"Eforie": 86, "Urziceni": 98},
+    "Iasi": {"Neamt": 87, "Vaslui": 92},
+    "Lugoj": {"Mehadia": 70, "Timisoara": 111},
+    "Mehadia": {"Drobeta": 75, "Lugoj": 70},
+    "Neamt": {"Iasi": 87},
+    "Oradea": {"Sibiu": 151, "Zerind": 71},
+    "Pitesti": {"Bucharest": 101, "Craiova": 138, "Rimnicu Vilcea": 97},
+    "Rimnicu Vilcea": {"Craiova": 146, "Pitesti": 97, "Sibiu": 80},
+    "Sibiu": {"Arad": 140, "Fagaras": 99, "Oradea": 151, "Rimnicu Vilcea": 80},
+    "Timisoara": {"Arad": 118, "Lugoj": 111},
+    "Urziceni": {"Bucharest": 85, "Hirsova": 98, "Vaslui": 142},
+    "Vaslui": {"Iasi": 92, "Urziceni": 142},
+    "Zerind": {"Arad": 75, "Oradea": 71}
+}
 
 #Leyendo la hora:
 def pedir_hora():
